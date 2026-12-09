@@ -1,0 +1,37 @@
+REGISTRO MIO WEB 1.0 — guida per Windows, iPhone e Apple Watch
+
+1. PUBBLICAZIONE GRATUITA
+Dal PC estrai lo ZIP. Accedi a https://github.com/signup (se non hai un account).
+Crea un repository pubblico denominato registro-mio (https://github.com/new).
+Carica i file index.html, style.css, engine.js, app.js, sw.js, manifest.webmanifest, icon-192.png, icon-512.png nella radice del repository con Add file > Upload files; conferma Commit changes. Non caricare lo ZIP o i dati personali. Il codice sarà pubblico, i dati no.
+Settings > Pages > Build and deployment > Source: Deploy from a branch > Branch: main / (root) > Save. Quando Pages mostra il sito pubblicato, apri l'indirizzo indicato (normalmente https://NOMEUTENTE.github.io/registro-mio/).
+Guida ufficiale: https://docs.github.com/en/pages/quickstart
+
+2. INSTALLAZIONE SU IPHONE
+Apri il sito con Safari > Condividi > Aggiungi alla schermata Home; se presente attiva Apri come app web. Tocca Aggiungi e usa sempre la nuova icona. L'archivio della Web App potrebbe essere distinto da quello di Safari: non alternare i due ambienti.
+Dopo la prima visita online, l'app è progettata per funzionare anche offline. Impostazioni: modifica le ore per ogni giorno (0 = riposo) e la data di inizio conteggio. Valore iniziale: lun-ven 7 h 12 min, 36 h/settimana, modificabile. L'app non crea notifiche automatiche a fine giornata/mese.
+
+3. ICLOUD DRIVE
+Nell'app File > iCloud Drive crea una cartella RegistroMio, con sottocartella Timbrature.
+Nella Web App > Impostazioni > Esporta archivio JSON. Salva/sposta il file scaricato nella cartella RegistroMio di iCloud Drive tramite File; conserva copie periodiche. Per ripristinarlo seleziona Importa archivio e conferma la sostituzione. L'archivio principale è locale, non c'è sincronizzazione automatica. La cancellazione dei dati del sito può cancellare lo storico locale. Su Windows puoi consultare i file via https://www.icloud.com/iclouddrive/ o iCloud per Windows. Il CSV è un report, non un backup.
+
+4. SIRI E APPLE WATCH — CONFIGURAZIONE MANUALE DA PROVARE
+Crea 3 Comandi Rapidi su iPhone con i nomi “Ingresso lavoro”, “Inizio smart working”, “Uscita lavoro”. I comandi non sono file .shortcut firmati: devi crearli nell'app Comandi Rapidi.
+Per il primo comando:
+ a. Aggiungi Data corrente.
+ b. Aggiungi Formatta data, formato ISO 8601 (includi orario e fuso orario). Chiamiamo questa variabile Data ISO. Verifica che il risultato sia simile a 2026-12-09T08:00:00+01:00 o 2026-12-09T07:00:00Z.
+ c. Aggiungi Testo: scrivi REGISTROMIO|in| e subito dopo inserisci la variabile Data ISO (non scrivere il nome della variabile come testo).
+ d. Aggiungi un'altra azione Formatta data usando Data corrente, formato personalizzato yyyyMMdd-HHmmss-SSS. Chiamiamo il risultato Nome Data.
+ e. Usa Imposta nome sul risultato di Testo del punto c, nome RM-in-[variabile Nome Data].txt (inserisci la variabile).
+ f. Usa Salva file sul risultato di Imposta nome, disattiva Chiedi dove salvare, seleziona iCloud Drive/RegistroMio/Timbrature. Se serve, seleziona la cartella in anticipo e autorizza l'accesso al primo avvio. Evita la sovrascrittura.
+ g. Esegui una prova e verifica il file nell'app File: deve contenere una sola riga come quella sopra, con prefisso REGISTROMIO|in|.
+Duplica il comando due volte, modifica sia il nome del comando sia il codice e il nome file: remote per smart working; out per uscita. Usa “Siri, ingresso lavoro”, ecc.
+Nelle impostazioni/dettagli dei comandi rapidi attiva Mostra su Apple Watch se disponibile. Prova prima dall'orologio e controlla che il file appaia in iCloud Drive. Non tutte le azioni Comandi Rapidi sono compatibili con watchOS; se Salva file non funziona dal polso, usa Siri sull'iPhone o i pulsanti nella Web App. Non posso garantire il funzionamento sull'orologio senza un test reale.
+Nella Web App > Impostazioni > Importa archivio o timbrature, seleziona i file .txt creati (anche più file). Le timbrature sono ordinate per data originale, deduplicate per azione e timestamp; ingresso e uscita vengono abbinati. Se correggi/elimina una timbratura importata, rimuovi/archivia il file originale per evitare di reimportarlo. Se usi Siri per l'ingresso, usa Siri anche per l'uscita o importa l'ingresso prima di usare i pulsanti dell'app. Timbrature duplicate o non abbinate si controllano in Registro > Timbrature originali.
+Non c'è un collegamento diretto tra il browser e iCloud Drive: l'importazione è manuale. Non sono previste notifiche o riepiloghi vocali automatici. Nessun dato va su GitHub.
+
+5. REGOLE DI CALCOLO
+Ore previste calcolate fino a oggi dalla data di inizio, non per i giorni futuri. Straordinario stimato = eccedenza giornaliera di lavoro effettivo + assenza riconosciuta rispetto all'obiettivo; saldo netto = straordinari meno ore mancanti. I permessi riconosciuti sono limitati all'orario previsto residuo dopo ferie/festività. Le ferie contano solo sui giorni lavorativi. Festività inserite manualmente. Turni notturni divisi a mezzanotte; sovrapposizioni non sommate due volte. Il giorno corrente è provvisorio. L'orario contrattuale è unico per lo storico, quindi cambiarlo ricalcola il passato. I dati sono interpretati nel fuso orario del dispositivo. Nessun conteggio ferie residue o regole CCNL specifiche.
+
+6. TEST
+Test automatici del motore: dal PC con Node.js, node test-engine.cjs (fuso Europe/Rome; in PowerShell $env:TZ='Europe/Rome' prima del comando). La sintassi JavaScript è stata controllata. Non è stato effettuato un test reale su iOS/watchOS né è stato pubblicato il sito.
