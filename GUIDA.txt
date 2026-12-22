@@ -1,4 +1,4 @@
-REGISTRO MIO WEB 1.0 — guida per Windows, iPhone e Apple Watch
+REGISTRO MIO WEB 1.4 — guida per Windows, iPhone e Apple Watch
 
 1. PUBBLICAZIONE GRATUITA
 Dal PC estrai lo ZIP. Accedi a https://github.com/signup (se non hai un account).
@@ -35,3 +35,7 @@ Ore previste calcolate fino a oggi dalla data di inizio, non per i giorni futuri
 
 6. TEST
 Test automatici del motore: dal PC con Node.js, node test-engine.cjs (fuso Europe/Rome; in PowerShell $env:TZ='Europe/Rome' prima del comando). La sintassi JavaScript è stata controllata. Non è stato effettuato un test reale su iOS/watchOS né è stato pubblicato il sito.
+
+
+REGISTRO 1.4 – VERSIONE VISIBILE
+Nel Registro sono disponibili le viste Giorno, Settimana, Mese e Anno. La vista Giorno mostra gli intervalli di lavoro su una linea temporale; gli intervalli in sede e smart working hanno colori distinti. I permessi, le ferie e le festività restano separati e non vengono trasformati in orari di lavoro. Seleziona un giorno dalla striscia settimanale o dal calendario mensile per aprirne il dettaglio. Le frecce permettono di spostarsi tra i periodi. I dati esistenti restano nell'archivio locale.
