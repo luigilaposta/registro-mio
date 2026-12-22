@@ -1,41 +1,63 @@
-REGISTRO MIO WEB 1.7 — guida per Windows, iPhone e Apple Watch
+REGISTRO MIO WEB 1.8 — GUIDA PER WINDOWS, IPHONE E APPLE WATCH
+
+VERSIONE 1.8 — REVISIONE GENERALE
+Questa versione rinnova le schermate Oggi, Registro, Riepiloghi e Impostazioni; introduce festività nazionali automatiche, festività locali configurabili, conteggi separati per lavoro nei riposi e nei festivi, storico degli orari e protezione aggiuntiva durante il ripristino dei backup.
 
 1. PUBBLICAZIONE GRATUITA
-Dal PC estrai lo ZIP. Accedi a https://github.com/signup (se non hai un account).
-Crea un repository pubblico denominato registro-mio (https://github.com/new).
-Carica i file index.html, style.css, engine.js, app.js, sw.js, manifest.webmanifest, icon-192.png, icon-512.png nella radice del repository con Add file > Upload files; conferma Commit changes. Non caricare lo ZIP o i dati personali. Il codice sarà pubblico, i dati no.
-Settings > Pages > Build and deployment > Source: Deploy from a branch > Branch: main / (root) > Save. Quando Pages mostra il sito pubblicato, apri l'indirizzo indicato (normalmente https://NOMEUTENTE.github.io/registro-mio/).
-Guida ufficiale: https://docs.github.com/en/pages/quickstart
+Dal PC estrai lo ZIP. Nel repository GitHub luigilaposta/registro-mio sostituisci i file della radice con quelli inclusi nello ZIP. Non caricare lo ZIP: carica i file estratti. Non caricare dati personali o backup JSON su GitHub.
+I file dell'app sono: index.html, style.css, engine.js, app.js, sw.js, manifest.webmanifest, icon-192.png e icon-512.png. GUIDA.txt e test-engine.cjs sono documentazione e test, non sono necessari al funzionamento del sito.
+Per GitHub Pages: Settings > Pages > Deploy from a branch > main / (root). Attendi la pubblicazione.
+Sito: https://luigilaposta.github.io/registro-mio/
 
-2. INSTALLAZIONE SU IPHONE
-Apri il sito con Safari > Condividi > Aggiungi alla schermata Home; se presente attiva Apri come app web. Tocca Aggiungi e usa sempre la nuova icona. L'archivio della Web App potrebbe essere distinto da quello di Safari: non alternare i due ambienti.
-Dopo la prima visita online, l'app è progettata per funzionare anche offline. Impostazioni: modifica le ore per ogni giorno (0 = riposo) e la data di inizio conteggio. Valore iniziale: lun-ven 7 h 12 min, 36 h/settimana, modificabile. L'app non crea notifiche automatiche a fine giornata/mese.
+2. AGGIORNAMENTO E DATI LOCALI
+La versione 1.8 mantiene la stessa chiave di archivio locale usata dalla 1.7 e migra automaticamente il formato precedente al primo salvataggio. Orari e registrazioni già presenti restano nell'archivio locale.
+Prima di aggiornare, è comunque consigliato esportare un backup JSON dalla versione attuale e conservarlo in iCloud Drive / RegistroMio. Non cancellare la vecchia icona o i dati del browser finché non hai verificato la nuova versione e il backup.
+Dopo la pubblicazione apri Safari e visita: https://luigilaposta.github.io/registro-mio/?v=1.8
+Controlla che l'intestazione mostri v.1.8. Se usi l'icona della schermata Home, chiudila completamente e riaprila dopo aver verificato la versione nel browser. Il servizio offline usa una cache separata per la 1.8.
 
-3. ICLOUD DRIVE
-Nell'app File > iCloud Drive crea una cartella RegistroMio, con sottocartella Timbrature.
-Nella Web App > Impostazioni > Esporta archivio JSON. Salva/sposta il file scaricato nella cartella RegistroMio di iCloud Drive tramite File; conserva copie periodiche. Per ripristinarlo seleziona Importa archivio e conferma la sostituzione. L'archivio principale è locale, non c'è sincronizzazione automatica. La cancellazione dei dati del sito può cancellare lo storico locale. Su Windows puoi consultare i file via https://www.icloud.com/iclouddrive/ o iCloud per Windows. Il CSV è un report, non un backup.
+3. ORARIO DI LAVORO E STORICO
+L'installazione nuova parte con 7 h 12 min dal lunedì al venerdì e sabato/domenica a riposo (0 ore). Questo è un valore iniziale modificabile, non un'indicazione del tuo contratto.
+Se aggiorni dalla 1.7, l'orario già configurato viene mantenuto.
+Quando cambi orario, indica la data di decorrenza. I giorni precedenti mantengono l'orario precedente. Lo storico è consultabile in Impostazioni > Orario di lavoro.
+Sabato e domenica sono inizialmente giorni di riposo. Se lavori eccezionalmente, registra normalmente il turno: le ore compariranno nel conteggio separato del lavoro nei riposi.
 
-4. SIRI E APPLE WATCH — CONFIGURAZIONE MANUALE DA PROVARE
-Crea 3 Comandi Rapidi su iPhone con i nomi “Ingresso lavoro”, “Inizio smart working”, “Uscita lavoro”. I comandi non sono file .shortcut firmati: devi crearli nell'app Comandi Rapidi.
-Per il primo comando:
- a. Aggiungi Data corrente.
- b. Aggiungi Formatta data, formato ISO 8601 (includi orario e fuso orario). Chiamiamo questa variabile Data ISO. Verifica che il risultato sia simile a 2026-12-09T08:00:00+01:00 o 2026-12-09T07:00:00Z.
- c. Aggiungi Testo: scrivi REGISTROMIO|in| e subito dopo inserisci la variabile Data ISO (non scrivere il nome della variabile come testo).
- d. Aggiungi un'altra azione Formatta data usando Data corrente, formato personalizzato yyyyMMdd-HHmmss-SSS. Chiamiamo il risultato Nome Data.
- e. Usa Imposta nome sul risultato di Testo del punto c, nome RM-in-[variabile Nome Data].txt (inserisci la variabile).
- f. Usa Salva file sul risultato di Imposta nome, disattiva Chiedi dove salvare, seleziona iCloud Drive/RegistroMio/Timbrature. Se serve, seleziona la cartella in anticipo e autorizza l'accesso al primo avvio. Evita la sovrascrittura.
- g. Esegui una prova e verifica il file nell'app File: deve contenere una sola riga come quella sopra, con prefisso REGISTROMIO|in|.
-Duplica il comando due volte, modifica sia il nome del comando sia il codice e il nome file: remote per smart working; out per uscita. Usa “Siri, ingresso lavoro”, ecc.
-Nelle impostazioni/dettagli dei comandi rapidi attiva Mostra su Apple Watch se disponibile. Prova prima dall'orologio e controlla che il file appaia in iCloud Drive. Non tutte le azioni Comandi Rapidi sono compatibili con watchOS; se Salva file non funziona dal polso, usa Siri sull'iPhone o i pulsanti nella Web App. Non posso garantire il funzionamento sull'orologio senza un test reale.
-Nella Web App > Impostazioni > Importa archivio o timbrature, seleziona i file .txt creati (anche più file). Le timbrature sono ordinate per data originale, deduplicate per azione e timestamp; ingresso e uscita vengono abbinati. Se correggi/elimina una timbratura importata, rimuovi/archivia il file originale per evitare di reimportarlo. Se usi Siri per l'ingresso, usa Siri anche per l'uscita o importa l'ingresso prima di usare i pulsanti dell'app. Timbrature duplicate o non abbinate si controllano in Registro > Timbrature originali.
-Non c'è un collegamento diretto tra il browser e iCloud Drive: l'importazione è manuale. Non sono previste notifiche o riepiloghi vocali automatici. Nessun dato va su GitHub.
+4. FESTIVITÀ
+Sono riconosciute automaticamente le festività nazionali italiane: Capodanno, Epifania, Pasqua, Pasquetta, Festa della Liberazione, Festa dei Lavoratori, Festa della Repubblica, Ferragosto, Tutti i Santi, Immacolata Concezione, Natale e Santo Stefano.
+Nel calendario le festività hanno un colore dedicato e la dicitura FESTIVO. Se una festività cade di sabato o domenica, il giorno mostra sia FESTIVO sia RIPOSO.
+Le festività locali e il patrono si aggiungono da Impostazioni > Festività. Puoi scegliere una singola data oppure una ricorrenza annuale. La data del patrono va inserita solo dopo aver verificato quella corretta per il proprio Comune.
+Una festività copre l'orario ordinario previsto in quella data, non consuma ferie e non genera ore mancanti. Se lavori in un festivo, le ore sono registrate nel conteggio del lavoro festivo.
 
 5. REGOLE DI CALCOLO
-Ore previste calcolate fino a oggi dalla data di inizio, non per i giorni futuri. Straordinario stimato = eccedenza giornaliera di lavoro effettivo + assenza riconosciuta rispetto all'obiettivo; saldo netto = straordinari meno ore mancanti. I permessi riconosciuti sono limitati all'orario previsto residuo dopo ferie/festività. Le ferie contano solo sui giorni lavorativi. Festività inserite manualmente. Turni notturni divisi a mezzanotte; sovrapposizioni non sommate due volte. Il giorno corrente è provvisorio. L'orario contrattuale è unico per lo storico, quindi cambiarlo ricalcola il passato. I dati sono interpretati nel fuso orario del dispositivo. Nessun conteggio ferie residue o regole CCNL specifiche.
+- Lavoro effettivo: somma delle ore realmente registrate, in sede e smart working.
+- Saldo ordinario: si calcola soltanto sui giorni con orario previsto. Le ore di lavoro nei giorni di riposo e nei festivi non modificano il saldo ordinario.
+- Lavoro nei riposi: ore lavorate in giorni con orario previsto pari a zero, quando non sono festivi.
+- Lavoro festivo: ore lavorate in una festività nazionale o locale. Se il festivo coincide con il riposo, le ore sono conteggiate una sola volta nel lavoro festivo, non anche nel lavoro nei riposi.
+- Permessi: sono separati dal lavoro effettivo e contribuiscono alla copertura solo nei giorni lavorativi non festivi.
+- Ferie: coprono l'orario previsto e sono conteggiate separatamente. Non vengono consumate nei festivi o nei giorni di riposo.
+- Se ferie e permesso sono registrati nello stesso giorno, viene data precedenza alle ferie e viene mostrato un avviso.
+- I turni che attraversano la mezzanotte vengono suddivisi tra i due giorni. Le sovrapposizioni non vengono conteggiate due volte e sono segnalate.
+- Una timbratura aperta viene segnalata e non entra nei totali definitivi finché non viene registrata l'uscita.
+- Gli straordinari e le maggiorazioni contrattuali non vengono determinati automaticamente: dipendono dal contratto di lavoro.
 
-6. TEST
-Test automatici del motore: dal PC con Node.js, node test-engine.cjs (fuso Europe/Rome; in PowerShell $env:TZ='Europe/Rome' prima del comando). La sintassi JavaScript è stata controllata. Non è stato effettuato un test reale su iOS/watchOS né è stato pubblicato il sito.
+6. SIRI E APPLE WATCH
+I Comandi Rapidi esistenti possono continuare a creare file di testo da importare manualmente. Formato:
+REGISTROMIO|in|2026-12-23T08:00:00+01:00
+Per smart working usa remote; per l'uscita usa out. Il timestamp deve includere il fuso orario.
+Salva i file creati dai Comandi Rapidi in iCloud Drive e poi apri Impostazioni > Dati e backup > Importa backup o timbrature. L'app non può leggere autonomamente i file iCloud e non sincronizza automaticamente l'archivio.
+La compatibilità del salvataggio file da Apple Watch va verificata sul dispositivo. I file possono essere importati anche più di uno alla volta; i duplicati vengono ignorati.
 
+7. BACKUP E RIPRISTINO
+L'archivio principale resta sul dispositivo. Esporta periodicamente un backup JSON e salvalo in iCloud Drive / RegistroMio. Il CSV è un report, non un backup.
+Quando importi un backup JSON, l'app chiede conferma e scarica prima una copia dell'archivio locale attuale. Conserva entrambi i file finché non hai verificato il ripristino.
+Le timbrature .txt vengono aggiunte senza duplicati. Un backup JSON completo sostituisce l'archivio dopo conferma.
 
-REGISTRO 1.4 – VERSIONE VISIBILE
-Nel Registro sono disponibili le viste Giorno, Settimana, Mese e Anno. La vista Giorno mostra gli intervalli di lavoro su una linea temporale; gli intervalli in sede e smart working hanno colori distinti. I permessi, le ferie e le festività restano separati e non vengono trasformati in orari di lavoro. Seleziona un giorno dalla striscia settimanale o dal calendario mensile per aprirne il dettaglio. Le frecce permettono di spostarsi tra i periodi. I dati esistenti restano nell'archivio locale.
+8. TEST AUTOMATICI
+Con Node.js installato, dalla cartella estratta esegui:
+node test-engine.cjs
+Su Windows PowerShell, per impostare il fuso orario italiano durante il test:
+$env:TZ='Europe/Rome'; node test-engine.cjs
+I test coprono festività nazionali e Pasqua/Pasquetta, saldo ordinario, permessi, ferie, lavoro nei riposi e festivi, coincidenze, orari storici, turni notturni, sovrapposizioni, turni aperti e migrazione del backup 1.7.
+Per verificare anche il rendering delle quattro schermate, esegui: node test-ui-smoke.cjs. I test automatici non sostituiscono una prova pratica su iPhone e Apple Watch.
+
+9. NOTE IMPORTANTI
+I dati personali sono salvati localmente sul dispositivo. Non caricare backup o timbrature su GitHub. Prima di cancellare l'icona, i dati del browser o il sito, verifica sempre di avere un backup aggiornato e importabile.
