@@ -13,7 +13,7 @@ const context={RM:E,document,localStorage:{getItem(k){return stored[k]??null},se
 vm.runInNewContext(fs.readFileSync('./app.js','utf8'),context,{filename:'app.js'});
 function assertIncludes(text,needle){if(!nodes.view.innerHTML.includes(needle))throw Error('Manca nella schermata: '+needle)}
 function click(dataset={},id=''){listeners.click({target:{closest(){return {dataset,id}}}})}
-assertIncludes(nodes.view.innerHTML,'ORE LAVORATE OGGI');
+assertIncludes(nodes.view.innerHTML,'ORE LAVORATE OGGI');if(!nodes.view.innerHTML.includes('data-new=\"office\"'))throw Error('Manca il comando Orario manuale nella schermata Oggi');
 const liveValue=nodes.view.innerHTML.match(/<div class="hero-value">([^<]+)<\/div>/)?.[1];
 if(!liveValue||liveValue==='0 h 00 min')throw Error('Il contatore Oggi non mostra il tempo della timbratura aperta');
 assertIncludes(nodes.view.innerHTML,'IN CORSO');

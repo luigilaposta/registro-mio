@@ -1,6 +1,6 @@
-REGISTRO MIO WEB 1.13 — GUIDA PER WINDOWS, IPHONE E APPLE WATCH
+REGISTRO MIO WEB 1.14 — GUIDA PER WINDOWS, IPHONE E APPLE WATCH
 
-VERSIONE 1.13 — ORARIO MANUALE INDIPENDENTE E ASSENZE FUTURE
+VERSIONE 1.14 — DETTAGLIO GIORNALIERO SENZA PULSANTE AGGIUNGI
 
 NOVITÀ LEGGIBILITÀ
 - La dimensione iniziale del testo è impostata al 110%.
@@ -16,10 +16,10 @@ Per GitHub Pages: Settings > Pages > Deploy from a branch > main / (root). Atten
 Sito: https://luigilaposta.github.io/registro-mio/
 
 2. AGGIORNAMENTO E DATI LOCALI
-La versione 1.13 mantiene la stessa chiave di archivio locale usata dalle versioni precedenti e migra automaticamente il formato precedente al primo salvataggio. Orari e registrazioni già presenti restano nell'archivio locale.
+La versione 1.14 mantiene la stessa chiave di archivio locale usata dalle versioni precedenti e migra automaticamente il formato precedente al primo salvataggio. Orari e registrazioni già presenti restano nell'archivio locale.
 Prima di aggiornare, è comunque consigliato esportare un backup JSON dalla versione attuale e conservarlo in iCloud Drive / RegistroMio. Non cancellare la vecchia icona o i dati del browser finché non hai verificato la nuova versione e il backup.
-Dopo la pubblicazione apri Safari e visita: https://luigilaposta.github.io/registro-mio/?v=1.13
-Controlla che l'intestazione mostri v.1.13. Se usi l'icona della schermata Home, chiudila completamente e riaprila dopo aver verificato la versione nel browser. Il servizio offline usa una cache dedicata per questa revisione 1.13.
+Dopo la pubblicazione apri Safari e visita: https://luigilaposta.github.io/registro-mio/?v=1.14
+Controlla che l'intestazione mostri v.1.14. Se usi l'icona della schermata Home, chiudila completamente e riaprila dopo aver verificato la versione nel browser. Il servizio offline usa una cache dedicata per questa revisione 1.14.
 
 3. ORARIO DI LAVORO E STORICO
 L'installazione nuova parte con 7 h 12 min dal lunedì al venerdì e sabato/domenica a riposo (0 ore). Questo è un valore iniziale modificabile, non un'indicazione del tuo contratto.
@@ -80,7 +80,7 @@ L’aspetto di Registro Mio segue l’impostazione Aspetto dell’iPhone o del b
 - Le richieste future di ferie, permesso e malattia sono visibili nel calendario e nel dettaglio della giornata.
 
 
-12. CALCOLO ORE PREVISTE — VERSIONE 1.13
+12. CALCOLO ORE PREVISTE — VERSIONE 1.14
 - Le ore ordinarie previste sono calcolate su tutti i giorni del periodo selezionato (settimana, mese o anno), non soltanto fino alla data odierna e non soltanto dalla data iniziale dell'archivio.
 - Per ogni giorno viene letto l'orario configurato per quel giorno della settimana nelle Impostazioni.
 - Se esistono modifiche con data di decorrenza, viene applicato lo storico corretto giorno per giorno.
@@ -97,20 +97,24 @@ L’aspetto di Registro Mio segue l’impostazione Aspetto dell’iPhone o del b
 - I riepiloghi mostrano giorni e ore di malattia separatamente. Se malattia coincide con ferie o permesso, viene data precedenza alla malattia per il calcolo e viene mostrato un avviso.
 
 
-14. REGISTRAZIONE MANUALE — VERSIONE 1.13
+14. REGISTRAZIONE MANUALE — VERSIONE 1.14
 - La data e l'ora di ingresso sono due campi indipendenti; lo stesso vale per data e ora di uscita. Cambiare la data non modifica l'ora scelta.
 - L'orario manuale usa valori scelti dall'utente, non inserisce automaticamente l'ora corrente del dispositivo.
 - Si possono registrare soltanto turni già conclusi: ingresso e uscita non possono essere nel futuro e l'uscita deve essere successiva all'ingresso.
 - Per un turno notturno, imposta esplicitamente la data di uscita del giorno successivo.
 - I pulsanti principali di Oggi continuano invece a registrare l'ora reale del dispositivo.
 
-15. ASSENZE FUTURE E DETTAGLI — VERSIONE 1.13
+15. ASSENZE FUTURE E DETTAGLI — VERSIONE 1.14
 - Permessi, ferie e malattia possono essere registrati anche su date future. La malattia resta esclusivamente giornaliera.
 - Le assenze future compaiono nel calendario, nel dettaglio della giornata e nei conteggi di assenza del periodo.
 - I giorni futuri non generano ancora ore mancanti o saldo negativo: il saldo matura solo quando i giorni sono trascorsi.
 - La registrazione manuale di lavoro resta invece limitata ai turni già conclusi.
 
 
-Correzioni versione 1.13:
+Correzioni versione 1.14:
 - Il contatore periodico non ridisegna la schermata mentre il modulo manuale è aperto: i campi non vengono più azzerati durante la compilazione.
 - Le registrazioni manuali (permessi, ferie e malattie incluse) possono essere eliminate direttamente dalla riga con il pulsante Elimina, previa conferma.
+
+
+MODIFICA VERSIONE 1.14
+Nel Dettaglio giornaliero è stato rimosso il comando “+ Aggiungi”. L’inserimento resta disponibile dalla schermata Oggi; nel dettaglio restano disponibili modifica ed eliminazione delle registrazioni esistenti.
