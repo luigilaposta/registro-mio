@@ -79,4 +79,7 @@ if(!indexHTML.includes('class="header-settings"')||!indexHTML.includes('data-tab
 if((indexHTML.match(/<button data-tab=/g)||[]).length!==4)throw Error('La barra inferiore non contiene esattamente quattro voci');
 if(!css.includes('grid-template-columns:repeat(4,minmax(0,1fr))'))throw Error('La barra inferiore non usa quattro colonne');
 if(css.includes('font-size:clamp(6px,2vw,8px)'))throw Error('È rimasta la riduzione forzata del testo');
-console.log('PASS: Help integrato, Impostazioni in alto e barra inferiore a quattro voci con dimensioni testo originali.');
+if(!css.includes('font-size:calc(9px * var(--text-scale, 1))'))throw Error('La dimensione originale delle etichette non è stata ripristinata');
+if(!css.includes('font-size:calc(18px * var(--text-scale, 1))'))throw Error('La dimensione originale delle icone non è stata ripristinata');
+if(!css.includes('min-height:49px'))throw Error('L’altezza originale dei pulsanti non è stata ripristinata');
+console.log('PASS: Help integrato, Impostazioni in alto e barra inferiore a quattro voci con dimensioni e spaziatura originali dei pulsanti.');

@@ -1,4 +1,4 @@
-const CACHE='registro-mio-web-1.17-settings-header';
+const CACHE='registro-mio-web-1.18-nav-size-restored';
 const FILES=['./','./index.html','./style.css','./engine.js','./app.js','./manifest.webmanifest','./icon-192.png','./icon-512.png','./help-oggi.svg','./help-registro.svg','./help-dettaglio.svg','./help-riepiloghi.svg','./help-impostazioni.svg'];
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(FILES)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key.startsWith('registro-mio-web-')&&key!==CACHE).map(key=>caches.delete(key)))).then(()=>self.clients.claim())));
