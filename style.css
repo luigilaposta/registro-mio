@@ -10,3 +10,7 @@
 .manual-modal-backdrop{align-items:flex-end;padding:0}
 .manual-modal .editor-panel{margin:0;padding:14px;border:0;box-shadow:none;background:var(--card)}
 .manual-modal .editor-panel .section-heading{margin-bottom:8px}
+
+/* 1.11: contrassegno dedicato alle giornate di malattia */
+.badge.sickness{background:var(--c-fbe8e6,#fbe8e6);color:var(--c-963e35,#963e35)}
+.calendar-extra.sickness-text{color:var(--c-963e35,#963e35);font-weight:900}

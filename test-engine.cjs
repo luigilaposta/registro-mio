@@ -45,4 +45,41 @@ assert.throws(()=>E.parsePunch('REGISTROMIO|out|invalid'));
 assert.equal(E.parsePunch('REGISTROMIO|in|2026-12-07T08:00:00+01:00').id,E.parsePunch('REGISTROMIO|in|2026-12-07T07:00:00Z').id);
 let old={version:1,trackingStart:'2026-12-01',schedule:[432,432,432,432,432,0,0],entries:[],events:[]};let migrated=E.validate(old);assert.equal(migrated.version,2);assert.equal(migrated.scheduleHistory.length,1);
 assert.equal(E.validate(s).version,2);
-console.log('PASS: festività italiane e Pasqua, lavoro ordinario, permessi, ferie, riposo, festivi, coincidenze, orari storici, turni notturni, sovrapposizioni, turni aperti, migrazione backup v1.');
+
+// Planned hours cover the entire selected calendar period, even when the month is in the future or tracking starts later.
+s=base();s.trackingStart='2027-02-10';s.scheduleHistory=[{from:'2026-12-01',schedule:[432,432,432,432,432,0,0]}];s.schedule=s.scheduleHistory[0].schedule.slice();
+let feb=E.stats(s,'month','2027-02-01',new Date('2027-02-10T23:59:59+01:00'));
+assert.equal(feb.ordinaryTarget,20*432);assert.equal(feb.ordinaryTarget,8640);assert.equal(feb.holidayTarget,0);assert.equal(feb.target,8640);
+// The monthly planned target uses each weekday's configured hours, not a fixed daily default.
+s=base();s.trackingStart='2027-02-01';s.scheduleHistory=[{from:'2026-12-01',schedule:[480,420,432,420,480,0,0]}];s.schedule=s.scheduleHistory[0].schedule.slice();
+feb=E.stats(s,'month','2027-02-01',new Date('2027-02-28T23:59:59+01:00'));
+assert.equal(feb.ordinaryTarget,4*(480+420+432+420+480));
+// Historical schedule changes are applied to the appropriate dates across the full month.
+s=base();s.trackingStart='2027-02-01';s.scheduleHistory=[{from:'2027-02-01',schedule:[432,432,432,432,432,0,0]},{from:'2027-02-15',schedule:[480,480,480,480,480,0,0]}];s.schedule=s.scheduleHistory[1].schedule.slice();
+feb=E.stats(s,'month','2027-02-01',new Date('2027-02-10T23:59:59+01:00'));
+assert.equal(feb.ordinaryTarget,10*432+10*480);
+// Weekday holidays are shown as separate coverage for the full selected month.
+s=base();s.trackingStart='2027-02-10';s.customHolidays=[{id:'local-feb',name:'Festività locale',annual:false,date:'2027-02-15'}];
+feb=E.stats(s,'month','2027-02-01',new Date('2027-02-10T23:59:59+01:00'));
+assert.equal(feb.ordinaryTarget,19*432);assert.equal(feb.holidayTarget,432);assert.equal(feb.holidayDays,1);assert.equal(feb.target,20*432);
+// Before the first schedule-history date, use the earliest configured schedule rather than the latest.
+s=base();s.scheduleHistory=[{from:'2026-12-15',schedule:[432,432,432,432,432,0,0]},{from:'2027-01-15',schedule:[480,480,480,480,480,0,0]}];s.schedule=[480,480,480,480,480,0,0];assert.equal(E.dayMeta(s,'2026-12-10').planned,432);
+
+
+// The balance starts from the first day of the selected period, not from trackingStart.
+s=base();s.trackingStart='2026-12-15';
+d=E.stats(s,'day','2026-12-07',now).days[0];assert.equal(d.missing,432);assert.equal(d.balance,-432);
+
+// Full-day sickness covers the configured scheduled hours without being counted as work.
+s=base();s.entries.push({id:'sick-day',type:'sickness',day:'2026-12-07'});
+d=E.stats(s,'day','2026-12-07',now).days[0];assert.equal(d.sickness,432);assert.equal(d.sicknessDays,1);assert.equal(d.worked,0);assert.equal(d.covered,432);assert.equal(d.balance,0);
+// Sickness on a rest day or holiday is recorded as a day but creates no scheduled hours to cover.
+s=base();s.entries.push({id:'sick-rest',type:'sickness',day:'2026-12-19'});
+d=E.stats(s,'day','2026-12-19',now).days[0];assert.equal(d.sickness,0);assert.equal(d.sicknessDays,1);assert.equal(d.balance,0);
+s=base();s.entries.push({id:'sick-holiday',type:'sickness',day:'2026-12-25'});
+d=E.stats(s,'day','2026-12-25',now).days[0];assert.equal(d.sickness,0);assert.equal(d.sicknessDays,1);assert.equal(d.holiday,432);assert.equal(d.balance,0);
+// If sickness overlaps vacation or paid leave, sickness covers the day and the overlap is flagged.
+s=base();s.entries.push({id:'sick-overlap',type:'sickness',day:'2026-12-10'},{id:'vac-overlap',type:'vacation',day:'2026-12-10'},{id:'leave-overlap',type:'leave',day:'2026-12-10',minutes:60});
+d=E.stats(s,'day','2026-12-10',now).days[0];assert.equal(d.sickness,432);assert.equal(d.vacation,0);assert.equal(d.leave,0);assert.equal(d.balance,0);assert.equal(d.conflicts.length,2);
+
+console.log("PASS: festività italiane, lavoro, ferie, permessi e malattia giornaliera, turni notturni, sovrapposizioni, backup e obiettivo dell’intero periodo (incluso febbraio 2027 e storico orari).");

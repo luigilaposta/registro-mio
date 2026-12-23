@@ -1,6 +1,6 @@
-REGISTRO MIO WEB 1.10 — GUIDA PER WINDOWS, IPHONE E APPLE WATCH
+REGISTRO MIO WEB 1.11 — GUIDA PER WINDOWS, IPHONE E APPLE WATCH
 
-VERSIONE 1.10 — TEMA AUTOMATICO E CORREZIONI
+VERSIONE 1.11 — CALCOLO ORE PREVISTE E MALATTIA GIORNALIERA
 
 NOVITÀ LEGGIBILITÀ
 - La dimensione iniziale del testo è impostata al 110%.
@@ -16,10 +16,10 @@ Per GitHub Pages: Settings > Pages > Deploy from a branch > main / (root). Atten
 Sito: https://luigilaposta.github.io/registro-mio/
 
 2. AGGIORNAMENTO E DATI LOCALI
-La versione 1.9 mantiene la stessa chiave di archivio locale usata dalla 1.7 e migra automaticamente il formato precedente al primo salvataggio. Orari e registrazioni già presenti restano nell'archivio locale.
+La versione 1.11 mantiene la stessa chiave di archivio locale usata dalle versioni precedenti e migra automaticamente il formato precedente al primo salvataggio. Orari e registrazioni già presenti restano nell'archivio locale.
 Prima di aggiornare, è comunque consigliato esportare un backup JSON dalla versione attuale e conservarlo in iCloud Drive / RegistroMio. Non cancellare la vecchia icona o i dati del browser finché non hai verificato la nuova versione e il backup.
-Dopo la pubblicazione apri Safari e visita: https://luigilaposta.github.io/registro-mio/?v=1.10
-Controlla che l'intestazione mostri v.1.10. Se usi l'icona della schermata Home, chiudila completamente e riaprila dopo aver verificato la versione nel browser. Il servizio offline usa una cache dedicata per questa revisione 1.10 con testo regolabile.
+Dopo la pubblicazione apri Safari e visita: https://luigilaposta.github.io/registro-mio/?v=1.11
+Controlla che l'intestazione mostri v.1.11. Se usi l'icona della schermata Home, chiudila completamente e riaprila dopo aver verificato la versione nel browser. Il servizio offline usa una cache dedicata per questa revisione 1.11.
 
 3. ORARIO DI LAVORO E STORICO
 L'installazione nuova parte con 7 h 12 min dal lunedì al venerdì e sabato/domenica a riposo (0 ore). Questo è un valore iniziale modificabile, non un'indicazione del tuo contratto.
@@ -40,6 +40,8 @@ Una festività copre l'orario ordinario previsto in quella data, non consuma fer
 - Lavoro festivo: ore lavorate in una festività nazionale o locale. Se il festivo coincide con il riposo, le ore sono conteggiate una sola volta nel lavoro festivo, non anche nel lavoro nei riposi.
 - Permessi: sono separati dal lavoro effettivo e contribuiscono alla copertura solo nei giorni lavorativi non festivi.
 - Ferie: coprono l'orario previsto e sono conteggiate separatamente. Non vengono consumate nei festivi o nei giorni di riposo.
+- Malattia: si registra per giornate intere o intervalli di giornate intere. Copre l'orario configurato nei giorni lavorativi, senza aggiungersi alle ore lavorate; nei riposi e nei festivi resta visibile come giornata ma non genera ore da coprire. I riepiloghi mostrano separatamente giorni e ore di malattia.
+- Se malattia si sovrappone a ferie o permesso, la malattia ha precedenza per la copertura della giornata e viene mostrato un avviso di verifica.
 - Se ferie e permesso sono registrati nello stesso giorno, viene data precedenza alle ferie e viene mostrato un avviso.
 - I turni che attraversano la mezzanotte vengono suddivisi tra i due giorni. Le sovrapposizioni non vengono conteggiate due volte e sono segnalate.
 - Una timbratura aperta viene segnalata e non entra nei totali definitivi finché non viene registrata l'uscita.
@@ -62,7 +64,7 @@ Con Node.js installato, dalla cartella estratta esegui:
 node test-engine.cjs
 Su Windows PowerShell, per impostare il fuso orario italiano durante il test:
 $env:TZ='Europe/Rome'; node test-engine.cjs
-I test coprono festività nazionali e Pasqua/Pasquetta, saldo ordinario, permessi, ferie, lavoro nei riposi e festivi, coincidenze, orari storici, turni notturni, sovrapposizioni, turni aperti e migrazione del backup 1.7.
+I test coprono festività nazionali e Pasqua/Pasquetta, saldo ordinario, permessi, ferie, malattia giornaliera, lavoro nei riposi e festivi, coincidenze, orari storici, turni notturni, sovrapposizioni, turni aperti e migrazione del backup 1.7.
 Per verificare anche il rendering delle quattro schermate, esegui: node test-ui-smoke.cjs. I test automatici non sostituiscono una prova pratica su iPhone e Apple Watch.
 
 9. NOTE IMPORTANTI
@@ -75,3 +77,20 @@ L’aspetto di Registro Mio segue l’impostazione Aspetto dell’iPhone o del b
 - Durante una timbratura aperta, il contatore verde e le ore per modalità mostrano un'anteprima aggiornata periodicamente. Il saldo e i riepiloghi definitivi restano consolidati alla timbratura di uscita.
 - Da Oggi, Permesso, Ferie e Orario manuale aprono una maschera direttamente sulla stessa schermata; al salvataggio si torna a Oggi.
 - Il calendario mostra FERIE anche per le richieste future, che prima non comparivano perché i riepiloghi non conteggiano giorni futuri.
+
+
+12. CALCOLO ORE PREVISTE — VERSIONE 1.11
+- Le ore ordinarie previste sono calcolate su tutti i giorni del periodo selezionato (settimana, mese o anno), non soltanto fino alla data odierna e non soltanto dalla data iniziale dell'archivio.
+- Per ogni giorno viene letto l'orario configurato per quel giorno della settimana nelle Impostazioni.
+- Se esistono modifiche con data di decorrenza, viene applicato lo storico corretto giorno per giorno.
+- Le festività che cadono in un giorno con orario previsto vengono mostrate separatamente come ore coperte da festività; non generano saldo negativo.
+- Il saldo e le ore mancanti restano progressivi: considerano i giorni trascorsi nel periodo monitorato e non anticipano i giorni futuri come ore mancanti.
+- Esempio: febbraio 2027 ha 20 giorni dal lunedì al venerdì. Con 7 h 12 min configurate per ciascuno di quei giorni e nessuna festività lavorativa nel mese, le ore ordinarie previste sono 144 h 00 min.
+
+
+13. MALATTIA GIORNALIERA — AGGIUNTA 1.11
+- Da Oggi e dal Registro si può inserire una giornata di malattia o un intervallo di giornate intere.
+- Ogni data dell'intervallo viene registrata separatamente come MALATTIA; non è possibile inserire due volte la stessa data.
+- Nei giorni con orario previsto, la malattia copre l'orario configurato per quel giorno. Non è lavoro effettivo e non consuma ferie o permessi.
+- Nei giorni di riposo e nelle festività la giornata resta segnalata come MALATTIA, ma non genera ore da coprire.
+- I riepiloghi mostrano giorni e ore di malattia separatamente. Se malattia coincide con ferie o permesso, viene data precedenza alla malattia per il calcolo e viene mostrato un avviso.
