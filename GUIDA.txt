@@ -1,6 +1,6 @@
-REGISTRO MIO WEB 1.11 — GUIDA PER WINDOWS, IPHONE E APPLE WATCH
+REGISTRO MIO WEB 1.12 — GUIDA PER WINDOWS, IPHONE E APPLE WATCH
 
-VERSIONE 1.11 — CALCOLO ORE PREVISTE E MALATTIA GIORNALIERA
+VERSIONE 1.12 — ORARIO MANUALE INDIPENDENTE E ASSENZE FUTURE
 
 NOVITÀ LEGGIBILITÀ
 - La dimensione iniziale del testo è impostata al 110%.
@@ -16,10 +16,10 @@ Per GitHub Pages: Settings > Pages > Deploy from a branch > main / (root). Atten
 Sito: https://luigilaposta.github.io/registro-mio/
 
 2. AGGIORNAMENTO E DATI LOCALI
-La versione 1.11 mantiene la stessa chiave di archivio locale usata dalle versioni precedenti e migra automaticamente il formato precedente al primo salvataggio. Orari e registrazioni già presenti restano nell'archivio locale.
+La versione 1.12 mantiene la stessa chiave di archivio locale usata dalle versioni precedenti e migra automaticamente il formato precedente al primo salvataggio. Orari e registrazioni già presenti restano nell'archivio locale.
 Prima di aggiornare, è comunque consigliato esportare un backup JSON dalla versione attuale e conservarlo in iCloud Drive / RegistroMio. Non cancellare la vecchia icona o i dati del browser finché non hai verificato la nuova versione e il backup.
-Dopo la pubblicazione apri Safari e visita: https://luigilaposta.github.io/registro-mio/?v=1.11
-Controlla che l'intestazione mostri v.1.11. Se usi l'icona della schermata Home, chiudila completamente e riaprila dopo aver verificato la versione nel browser. Il servizio offline usa una cache dedicata per questa revisione 1.11.
+Dopo la pubblicazione apri Safari e visita: https://luigilaposta.github.io/registro-mio/?v=1.12
+Controlla che l'intestazione mostri v.1.12. Se usi l'icona della schermata Home, chiudila completamente e riaprila dopo aver verificato la versione nel browser. Il servizio offline usa una cache dedicata per questa revisione 1.12.
 
 3. ORARIO DI LAVORO E STORICO
 L'installazione nuova parte con 7 h 12 min dal lunedì al venerdì e sabato/domenica a riposo (0 ore). Questo è un valore iniziale modificabile, non un'indicazione del tuo contratto.
@@ -61,11 +61,12 @@ Le timbrature .txt vengono aggiunte senza duplicati. Un backup JSON completo sos
 
 8. TEST AUTOMATICI
 Con Node.js installato, dalla cartella estratta esegui:
-node test-engine.cjs
+TZ=Europe/Rome node --test test-engine.cjs test-ui-smoke.cjs
 Su Windows PowerShell, per impostare il fuso orario italiano durante il test:
-$env:TZ='Europe/Rome'; node test-engine.cjs
+$env:TZ='Europe/Rome'
+node --test test-engine.cjs test-ui-smoke.cjs
 I test coprono festività nazionali e Pasqua/Pasquetta, saldo ordinario, permessi, ferie, malattia giornaliera, lavoro nei riposi e festivi, coincidenze, orari storici, turni notturni, sovrapposizioni, turni aperti e migrazione del backup 1.7.
-Per verificare anche il rendering delle quattro schermate, esegui: node test-ui-smoke.cjs. I test automatici non sostituiscono una prova pratica su iPhone e Apple Watch.
+Il comando esegue sia i test del motore di calcolo sia il controllo automatico delle schermate. I test automatici non sostituiscono una prova pratica su iPhone e Apple Watch.
 
 9. NOTE IMPORTANTI
 I dati personali sono salvati localmente sul dispositivo. Non caricare backup o timbrature su GitHub. Prima di cancellare l'icona, i dati del browser o il sito, verifica sempre di avere un backup aggiornato e importabile.
@@ -76,10 +77,10 @@ L’aspetto di Registro Mio segue l’impostazione Aspetto dell’iPhone o del b
 11. CORREZIONI VERSIONE 1.10
 - Durante una timbratura aperta, il contatore verde e le ore per modalità mostrano un'anteprima aggiornata periodicamente. Il saldo e i riepiloghi definitivi restano consolidati alla timbratura di uscita.
 - Da Oggi, Permesso, Ferie e Orario manuale aprono una maschera direttamente sulla stessa schermata; al salvataggio si torna a Oggi.
-- Il calendario mostra FERIE anche per le richieste future, che prima non comparivano perché i riepiloghi non conteggiano giorni futuri.
+- Le richieste future di ferie, permesso e malattia sono visibili nel calendario e nel dettaglio della giornata.
 
 
-12. CALCOLO ORE PREVISTE — VERSIONE 1.11
+12. CALCOLO ORE PREVISTE — VERSIONE 1.12
 - Le ore ordinarie previste sono calcolate su tutti i giorni del periodo selezionato (settimana, mese o anno), non soltanto fino alla data odierna e non soltanto dalla data iniziale dell'archivio.
 - Per ogni giorno viene letto l'orario configurato per quel giorno della settimana nelle Impostazioni.
 - Se esistono modifiche con data di decorrenza, viene applicato lo storico corretto giorno per giorno.
@@ -94,3 +95,17 @@ L’aspetto di Registro Mio segue l’impostazione Aspetto dell’iPhone o del b
 - Nei giorni con orario previsto, la malattia copre l'orario configurato per quel giorno. Non è lavoro effettivo e non consuma ferie o permessi.
 - Nei giorni di riposo e nelle festività la giornata resta segnalata come MALATTIA, ma non genera ore da coprire.
 - I riepiloghi mostrano giorni e ore di malattia separatamente. Se malattia coincide con ferie o permesso, viene data precedenza alla malattia per il calcolo e viene mostrato un avviso.
+
+
+14. REGISTRAZIONE MANUALE — VERSIONE 1.12
+- La data e l'ora di ingresso sono due campi indipendenti; lo stesso vale per data e ora di uscita. Cambiare la data non modifica l'ora scelta.
+- L'orario manuale usa valori scelti dall'utente, non inserisce automaticamente l'ora corrente del dispositivo.
+- Si possono registrare soltanto turni già conclusi: ingresso e uscita non possono essere nel futuro e l'uscita deve essere successiva all'ingresso.
+- Per un turno notturno, imposta esplicitamente la data di uscita del giorno successivo.
+- I pulsanti principali di Oggi continuano invece a registrare l'ora reale del dispositivo.
+
+15. ASSENZE FUTURE E DETTAGLI — VERSIONE 1.12
+- Permessi, ferie e malattia possono essere registrati anche su date future. La malattia resta esclusivamente giornaliera.
+- Le assenze future compaiono nel calendario, nel dettaglio della giornata e nei conteggi di assenza del periodo.
+- I giorni futuri non generano ancora ore mancanti o saldo negativo: il saldo matura solo quando i giorni sono trascorsi.
+- La registrazione manuale di lavoro resta invece limitata ai turni già conclusi.

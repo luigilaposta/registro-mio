@@ -3,12 +3,13 @@ const nodes={title:{textContent:''},view:{innerHTML:''},notice:{textContent:'',h
 const nav=()=>['today','log','stats','settings'].map(tab=>({dataset:{tab},classList:{toggle(){}}}));
 const listeners={};
 const document={hidden:false,documentElement:{style:{setProperty(name,value){this[name]=value}}},querySelector(sel){if(sel==='#title')return nodes.title;if(sel==='#view')return nodes.view;if(sel==='#notice')return nodes.notice;if(sel==='#textScale')return nodes.textScale;return null},querySelectorAll(sel){return sel==='nav button'?nav():[]},addEventListener(type,fn){listeners[type]=fn}};
+class MockFormData{constructor(form){this.values=form.fields||{}}get(name){return this.values[name]??null}}
 const stored={};
 const initial=E.initial(),now=new Date(),openAt=new Date(now.getTime()-2*60*60*1000),tomorrow=E.next(E.day(now));
 initial.events.push({id:'p:in:'+openAt.toISOString(),action:'in',at:openAt.toISOString()});
 const sickDate=E.next(tomorrow);initial.entries.push({id:'vacation-test',type:'vacation',day:tomorrow},{id:'sickness-test',type:'sickness',day:sickDate});
 stored['registro-mio-web-v1']=JSON.stringify(initial);
-const context={RM:E,document,localStorage:{getItem(k){return stored[k]??null},setItem(k,v){stored[k]=v},removeItem(k){delete stored[k]}},navigator:{},location:{protocol:'file:'},setInterval(){},setTimeout,clearTimeout,Date,Math,JSON,Number,String,Array,Object,Map,Set,FormData,Blob,URL,confirm(){return true},prompt(){return null},console};
+const context={RM:E,document,localStorage:{getItem(k){return stored[k]??null},setItem(k,v){stored[k]=v},removeItem(k){delete stored[k]}},navigator:{},location:{protocol:'file:'},setInterval(){},setTimeout,clearTimeout,Date,Math,JSON,Number,String,Array,Object,Map,Set,FormData:MockFormData,Blob,URL,confirm(){return true},prompt(){return null},console};
 vm.runInNewContext(fs.readFileSync('./app.js','utf8'),context,{filename:'app.js'});
 function assertIncludes(text,needle){if(!nodes.view.innerHTML.includes(needle))throw Error('Manca nella schermata: '+needle)}
 function click(dataset={},id=''){listeners.click({target:{closest(){return {dataset,id}}}})}
@@ -24,11 +25,29 @@ if(nodes.title.textContent!=='Registro Mio')throw Error('La registrazione manual
 click({new:'sickness'});assertIncludes(nodes.view.innerHTML,'Malattia · giornata intera');assertIncludes(nodes.view.innerHTML,'Al giorno (incluso)');click({},'cancel');
 if(nodes.view.innerHTML.includes('REGISTRAZIONE MANUALE'))throw Error('Il pulsante Chiudi non chiude il modulo manuale');
 console.log('PASS: Orario manuale apre e chiude il modulo direttamente nella schermata Oggi.');
-click({tab:'log'});
+
+// Manual work uses separate date/time fields; changing a date never couples it to a system time field.
+click({new:'office'});assertIncludes(nodes.view.innerHTML,'name="startDay" type="date"');assertIncludes(nodes.view.innerHTML,'name="startTime" type="time"');assertIncludes(nodes.view.innerHTML,'name="endDay" type="date"');assertIncludes(nodes.view.innerHTML,'name="endTime" type="time"');if(nodes.view.innerHTML.includes('type="datetime-local"'))throw Error('La registrazione manuale usa ancora un campo data/ora accoppiato');
+const yesterday=E.day(new Date(Date.now()-86400000));
+listeners.submit({target:{id:'entryform',fields:{type:'office',startDay:yesterday,startTime:'08:15',endDay:yesterday,endTime:'15:45'}},preventDefault(){}});
+let saved=E.validate(JSON.parse(stored['registro-mio-web-v1']));let manual=saved.entries.find(x=>x.type==='office'&&E.day(x.start)===yesterday);if(!manual)throw Error('La registrazione manuale passata non è stata salvata');
+const twoDaysAgo=E.day(new Date(Date.now()-2*86400000)),yesterday2=E.day(new Date(Date.now()-86400000));click({new:'office'});listeners.submit({target:{id:'entryform',fields:{type:'office',startDay:twoDaysAgo,startTime:'22:00',endDay:yesterday2,endTime:'06:00'}},preventDefault(){}});saved=E.validate(JSON.parse(stored['registro-mio-web-v1']));if(!saved.entries.some(x=>x.type==='office'&&E.day(x.start)===twoDaysAgo&&E.day(x.end)===yesterday2))throw Error('Il turno manuale notturno non è stato accettato');
+click({new:'office'});const future=E.next(E.day(new Date()));const before=saved.entries.length;
+listeners.submit({target:{id:'entryform',fields:{type:'office',startDay:future,startTime:'08:00',endDay:future,endTime:'16:00'}},preventDefault(){}});
+saved=E.validate(JSON.parse(stored['registro-mio-web-v1']));if(saved.entries.length!==before)throw Error('È stata accettata una timbratura manuale futura');
+click({new:'vacation'});listeners.submit({target:{id:'entryform',fields:{type:'vacation',day:'2099-05-10',until:'2099-05-12'}},preventDefault(){}});
+saved=E.validate(JSON.parse(stored['registro-mio-web-v1']));if(!saved.entries.some(x=>x.type==='vacation'&&x.day==='2099-05-10')||!saved.entries.some(x=>x.type==='vacation'&&x.day==='2099-05-12'))throw Error('Non è stato possibile programmare ferie future');
+click({new:'leave'});listeners.submit({target:{id:'entryform',fields:{type:'leave',day:'2099-05-13',hours:'1',minutes:'30'}},preventDefault(){}});
+saved=E.validate(JSON.parse(stored['registro-mio-web-v1']));if(!saved.entries.some(x=>x.type==='leave'&&x.day==='2099-05-13'&&x.minutes===90))throw Error('Non è stato possibile programmare un permesso futuro');
+click({new:'sickness'});listeners.submit({target:{id:'entryform',fields:{type:'sickness',day:'2099-05-14',until:'2099-05-14'}},preventDefault(){}});
+saved=E.validate(JSON.parse(stored['registro-mio-web-v1']));if(!saved.entries.some(x=>x.type==='sickness'&&x.day==='2099-05-14'))throw Error('Non è stato possibile programmare una malattia futura');
+console.log('PASS: date e ore manuali indipendenti; turni manuali futuri rifiutati; turni notturni passati accettati; permessi, ferie e malattie future accettati.');
+
+click({tab:'log'});click({day:tomorrow});click({closeDay:''});
 assertIncludes(nodes.view.innerHTML,'FESTIVO');assertIncludes(nodes.view.innerHTML,'RIPOSO');assertIncludes(nodes.view.innerHTML,'Mese');assertIncludes(nodes.view.innerHTML,'Anno');
 if(nodes.view.innerHTML.includes('Settimana'))throw Error('La vista Settimana compare nel Registro');
 assertIncludes(nodes.view.innerHTML,'FERIE');assertIncludes(nodes.view.innerHTML,'MALATTIA');
-click({day:tomorrow});assertIncludes(nodes.view.innerHTML,'FERIE');click({day:sickDate});assertIncludes(nodes.view.innerHTML,'MALATTIA');
+click({day:tomorrow});assertIncludes(nodes.view.innerHTML,'FERIE');click({day:sickDate});assertIncludes(nodes.view.innerHTML,'MALATTIA');assertIncludes(nodes.view.innerHTML,'Malattia');
 click({day:'2026-12-26'});assertIncludes(nodes.view.innerHTML,'Santo Stefano');assertIncludes(nodes.view.innerHTML,'FESTIVO');assertIncludes(nodes.view.innerHTML,'RIPOSO');
 click({tab:'stats'});assertIncludes(nodes.view.innerHTML,'Distribuzione del lavoro');assertIncludes(nodes.view.innerHTML,'Giornate di malattia');assertIncludes(nodes.view.innerHTML,'Andamento');assertIncludes(nodes.view.innerHTML,'Obiettivo ordinario del periodo');assertIncludes(nodes.view.innerHTML,'Le ore ordinarie previste sono calcolate su tutti i giorni del periodo selezionato');
 click({tab:'settings'});assertIncludes(nodes.view.innerHTML,'Dimensione testo');assertIncludes(nodes.view.innerHTML,'110% · Consigliata');assertIncludes(nodes.view.innerHTML,'Storico degli orari');if(typeof nodes.textScale.onchange!=='function')throw Error('Il selettore dimensione testo non è attivo');assertIncludes(nodes.view.innerHTML,'Festività locali e patrono');assertIncludes(nodes.view.innerHTML,'Esporta backup completo');

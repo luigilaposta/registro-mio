@@ -82,4 +82,14 @@ d=E.stats(s,'day','2026-12-25',now).days[0];assert.equal(d.sickness,0);assert.eq
 s=base();s.entries.push({id:'sick-overlap',type:'sickness',day:'2026-12-10'},{id:'vac-overlap',type:'vacation',day:'2026-12-10'},{id:'leave-overlap',type:'leave',day:'2026-12-10',minutes:60});
 d=E.stats(s,'day','2026-12-10',now).days[0];assert.equal(d.sickness,432);assert.equal(d.vacation,0);assert.equal(d.leave,0);assert.equal(d.balance,0);assert.equal(d.conflicts.length,2);
 
+
+// Future absences are visible in day detail and period totals, but do not create an overdue balance.
+s=base();s.entries.push({id:'sick-future',type:'sickness',day:'2027-02-02'},{id:'vac-future',type:'vacation',day:'2027-02-03'},{id:'leave-future',type:'leave',day:'2027-02-04',minutes:120});
+let futureFeb=E.stats(s,'month','2027-02-01',new Date('2027-01-20T12:00:00+01:00'));
+let futureSick=futureFeb.days.find(x=>x.day==='2027-02-02'),futureVac=futureFeb.days.find(x=>x.day==='2027-02-03'),futureLeave=futureFeb.days.find(x=>x.day==='2027-02-04');
+assert.equal(futureSick.sickness,432);assert.equal(futureSick.sicknessDays,1);assert.equal(futureSick.balance,0);assert.equal(futureSick.missing,0);
+assert.equal(futureVac.vacation,432);assert.equal(futureVac.vacationDays,1);assert.equal(futureVac.balance,0);assert.equal(futureVac.missing,0);
+assert.equal(futureLeave.leave,120);assert.equal(futureLeave.balance,0);assert.equal(futureLeave.missing,0);
+assert.equal(futureFeb.sicknessDays,1);assert.equal(futureFeb.vacationDays,1);assert.equal(futureFeb.leave,120);assert.equal(futureFeb.balance,0);assert.equal(futureFeb.missing,0);
+
 console.log("PASS: festività italiane, lavoro, ferie, permessi e malattia giornaliera, turni notturni, sovrapposizioni, backup e obiettivo dell’intero periodo (incluso febbraio 2027 e storico orari).");

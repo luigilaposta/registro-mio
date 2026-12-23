@@ -29,12 +29,12 @@ function stats(state,period,selected,now=new Date()){
  let periodTargets={ordinaryTarget:0,holidayTarget:0,target:0,holidayDays:0,restDays:0};
  for(let s=start;s<end;s=next(s)){let meta=dayMeta(state,s);periodTargets.target+=meta.planned;if(meta.isHoliday){periodTargets.holidayTarget+=meta.planned;periodTargets.holidayDays++}else periodTargets.ordinaryTarget+=meta.planned;if(meta.isRestDay)periodTargets.restDays++}
  let out={worked:0,ordinaryWorked:0,ordinaryTarget:periodTargets.ordinaryTarget,holidayTarget:periodTargets.holidayTarget,office:0,remote:0,remoteDays:0,target:periodTargets.target,leave:0,leaveRecorded:0,vacation:0,vacationDays:0,sickness:0,sicknessDays:0,holiday:0,holidayDays:periodTargets.holidayDays,holidayWork:0,restWork:0,restDays:periodTargets.restDays,extra:0,missing:0,balance:0,covered:0,days:[],overlaps:0,conflicts:[],incomplete:false,open:p.open};
- for(let s=start;s<end&&s<=today;s=next(s)){
-  let a=+date(s),b=+date(next(s)),intervals=items.map(x=>({type:x.type,a:Math.max(a,Date.parse(x.start)),b:Math.min(b,Date.parse(x.end))})).filter(x=>x.b>x.a).sort((x,y)=>x.a-y.a||x.b-y.b),office=0,remote=0,last=a;
+ // Iterate through every date so future vacation, leave and sickness requests appear in details and period summaries.
+ // Only elapsed dates contribute to the current balance: future working days are not yet missing hours.
+ for(let s=start;s<end;s=next(s)){
+  let elapsed=s<=today,a=+date(s),b=+date(next(s)),intervals=items.map(x=>({type:x.type,a:Math.max(a,Date.parse(x.start)),b:Math.min(b,Date.parse(x.end))})).filter(x=>x.b>x.a).sort((x,y)=>x.a-y.a||x.b-y.b),office=0,remote=0,last=a;
   for(let x of intervals){if(x.a<last)out.overlaps++;let m=mins(Math.max(last,x.a),x.b);if(x.type==='remote')remote+=m;else office+=m;last=Math.max(last,x.b)}
   const meta=dayMeta(state,s),target=meta.planned,worked=office+remote,abs=state.entries.filter(x=>x.day===s),vacEntry=abs.some(x=>x.type==='vacation'),sicknessEntry=abs.some(x=>x.type==='sickness'),leaveRecorded=abs.filter(x=>x.type==='leave').reduce((n,x)=>n+x.minutes,0),hasHoliday=meta.isHoliday;
-  // A full-day sickness entry covers the configured scheduled hours on a working day.
-  // It remains visible as a sickness day on rest days and holidays, where it covers zero hours.
   let sickness=(!hasHoliday&&target>0&&sicknessEntry)?target:0;
   let vacation=(!hasHoliday&&target>0&&!sicknessEntry&&vacEntry)?target:0;
   let leave=(!hasHoliday&&target>0&&!sicknessEntry&&!vacation)?leaveRecorded:0;
@@ -42,7 +42,8 @@ function stats(state,period,selected,now=new Date()){
   let ordinaryWorked=(!hasHoliday&&target>0)?worked:0;
   let holidayWork=hasHoliday?worked:0;
   let restWork=(!hasHoliday&&target===0)?worked:0;
-  let delta=(hasHoliday||target===0)?0:ordinaryWorked+sickness+vacation+leave-target;
+  // Future dates are planned, not overdue: their balance/missing hours remain zero until the day passes.
+  let delta=(!elapsed||hasHoliday||target===0)?0:ordinaryWorked+sickness+vacation+leave-target;
   let extra=Math.max(0,delta),missing=Math.max(0,-delta),covered=hasHoliday?holiday:ordinaryWorked+sickness+vacation+leave;
   let conflicts=[];
   if(hasHoliday&&vacEntry)conflicts.push('Ferie non conteggiate: la data è festiva.');
@@ -57,7 +58,7 @@ function stats(state,period,selected,now=new Date()){
   let incomplete=!!(p.open&&day(p.open.at)===s);
   let ordinaryTarget=hasHoliday?0:target,holidayTarget=hasHoliday?target:0;
   let values={worked,ordinaryWorked,ordinaryTarget,holidayTarget,office,remote,target,leave,leaveRecorded,vacation,sickness,sicknessDays:sicknessEntry?1:0,holiday,holidayWork,restWork,extra,missing,balance:delta,covered,remoteDays:remote>0?1:0,vacationDays:vacation>0?1:0,holidayDays:hasHoliday?1:0,restDays:target===0?1:0,isHoliday:hasHoliday,holidayNames:meta.holidayNames,isRestDay:meta.isRestDay,incomplete,conflicts};
-  for(let k of ['worked','ordinaryWorked','office','remote','leave','leaveRecorded','vacation','sickness','sicknessDays','holiday','holidayWork','restWork','extra','missing','balance','covered','remoteDays','vacationDays'])out[k]+=values[k];
+  for(let k of ['worked','ordinaryWorked','office','remote','leave','leaveRecorded','vacation','vacationDays','sickness','sicknessDays','holiday','holidayWork','restWork','extra','missing','balance','covered','remoteDays'])out[k]+=values[k];
   if(conflicts.length)out.conflicts.push({day:s,messages:conflicts});
   if(incomplete)out.incomplete=true;
   out.days.push({day:s,...values});

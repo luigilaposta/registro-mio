@@ -14,3 +14,6 @@
 /* 1.11: contrassegno dedicato alle giornate di malattia */
 .badge.sickness{background:var(--c-fbe8e6,#fbe8e6);color:var(--c-963e35,#963e35)}
 .calendar-extra.sickness-text{color:var(--c-963e35,#963e35);font-weight:900}
+
+/* Manual registration: independent date and time controls. */
+.datetime-pair>div{min-width:0}.datetime-pair label{display:block;margin:8px 0 5px}
