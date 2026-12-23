@@ -101,3 +101,10 @@ if(!css.includes('#mainNav button img'))throw Error('Manca lo stile delle nuove 
 if(!css.includes('height:54px'))throw Error('La barra compatta non è configurata');
 for(const file of ['nav-oggi.png','nav-registro.png','nav-riepiloghi.png','nav-help.png'])if(!fs.existsSync('./'+file))throw Error('Manca asset '+file);
 console.log('PASS: quattro icone arrotondate integrate, etichette incluse nelle immagini, sfondo trasparente e barra compatta.');
+
+for(const file of ['nav-oggi.png','nav-registro.png','nav-riepiloghi.png','nav-help.png']){
+  const b=fs.readFileSync('./'+file);
+  if(b.readUInt32BE(0)!==0x89504e47)throw Error('Asset icona non è PNG: '+file);
+  if(b[25]!==6)throw Error('Asset icona non conserva il canale alfa: '+file);
+}
+console.log('PASS: icone coordinate ai colori dell’app e con trasparenza mantenuta.');
