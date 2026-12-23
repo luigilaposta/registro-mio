@@ -82,4 +82,10 @@ if(css.includes('font-size:clamp(6px,2vw,8px)'))throw Error('È rimasta la riduz
 if(!css.includes('font-size:calc(9px * var(--text-scale, 1))'))throw Error('La dimensione originale delle etichette non è stata ripristinata');
 if(!css.includes('font-size:calc(18px * var(--text-scale, 1))'))throw Error('La dimensione originale delle icone non è stata ripristinata');
 if(!css.includes('min-height:49px'))throw Error('L’altezza originale dei pulsanti non è stata ripristinata');
-console.log('PASS: Help integrato, Impostazioni in alto e barra inferiore a quattro voci con dimensioni e spaziatura originali dei pulsanti.');
+if(!css.includes('position:fixed !important'))throw Error('La barra inferiore non è fissata allo schermo');
+if(!css.includes('bottom:0'))throw Error('La barra inferiore non è ancorata al bordo inferiore');
+if(!css.includes('font-size:calc(12px * var(--text-scale, 1))'))throw Error('Le etichette della barra non sono state ingrandite');
+if(!css.includes('font-size:calc(25px * var(--text-scale, 1))'))throw Error('Le icone della barra non sono state ingrandite');
+if(!css.includes('background:var(--card)'))throw Error('La barra non ha uno sfondo opaco');
+
+console.log('PASS: Help integrato, Impostazioni in alto e barra inferiore a quattro voci con barra fissa e opaca, con pulsanti ingranditi.');
