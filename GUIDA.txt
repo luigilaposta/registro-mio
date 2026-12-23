@@ -1,6 +1,12 @@
 REGISTRO MIO WEB 1.9 — GUIDA PER WINDOWS, IPHONE E APPLE WATCH
 
 VERSIONE 1.9 — TEMA AUTOMATICO
+
+NOVITÀ LEGGIBILITÀ
+- La dimensione iniziale del testo è impostata al 110%.
+- In Impostazioni è disponibile la scelta 100%, 110% o 120%.
+- La scelta viene salvata separatamente dai dati delle timbrature e non modifica l’archivio.
+- Si ingrandisce il testo, non la struttura delle schede; alcune etichette lunghe possono andare a capo.
 Questa versione aggiunge il tema automatico chiaro/scuro in base all’aspetto scelto sul dispositivo. Mantiene le schermate Oggi, Registro, Riepiloghi e Impostazioni; introduce festività nazionali automatiche, festività locali configurabili, conteggi separati per lavoro nei riposi e nei festivi, storico degli orari e protezione aggiuntiva durante il ripristino dei backup.
 
 1. PUBBLICAZIONE GRATUITA
@@ -13,7 +19,7 @@ Sito: https://luigilaposta.github.io/registro-mio/
 La versione 1.9 mantiene la stessa chiave di archivio locale usata dalla 1.7 e migra automaticamente il formato precedente al primo salvataggio. Orari e registrazioni già presenti restano nell'archivio locale.
 Prima di aggiornare, è comunque consigliato esportare un backup JSON dalla versione attuale e conservarlo in iCloud Drive / RegistroMio. Non cancellare la vecchia icona o i dati del browser finché non hai verificato la nuova versione e il backup.
 Dopo la pubblicazione apri Safari e visita: https://luigilaposta.github.io/registro-mio/?v=1.9
-Controlla che l'intestazione mostri v.1.9. Se usi l'icona della schermata Home, chiudila completamente e riaprila dopo aver verificato la versione nel browser. Il servizio offline usa una cache separata per la 1.9.
+Controlla che l'intestazione mostri v.1.9. Se usi l'icona della schermata Home, chiudila completamente e riaprila dopo aver verificato la versione nel browser. Il servizio offline usa una cache dedicata per questa revisione 1.9 con testo regolabile.
 
 3. ORARIO DI LAVORO E STORICO
 L'installazione nuova parte con 7 h 12 min dal lunedì al venerdì e sabato/domenica a riposo (0 ore). Questo è un valore iniziale modificabile, non un'indicazione del tuo contratto.
