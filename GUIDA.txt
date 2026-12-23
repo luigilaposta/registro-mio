@@ -1,6 +1,6 @@
-REGISTRO MIO WEB 1.9 — GUIDA PER WINDOWS, IPHONE E APPLE WATCH
+REGISTRO MIO WEB 1.10 — GUIDA PER WINDOWS, IPHONE E APPLE WATCH
 
-VERSIONE 1.9 — TEMA AUTOMATICO
+VERSIONE 1.10 — TEMA AUTOMATICO E CORREZIONI
 
 NOVITÀ LEGGIBILITÀ
 - La dimensione iniziale del testo è impostata al 110%.
@@ -18,8 +18,8 @@ Sito: https://luigilaposta.github.io/registro-mio/
 2. AGGIORNAMENTO E DATI LOCALI
 La versione 1.9 mantiene la stessa chiave di archivio locale usata dalla 1.7 e migra automaticamente il formato precedente al primo salvataggio. Orari e registrazioni già presenti restano nell'archivio locale.
 Prima di aggiornare, è comunque consigliato esportare un backup JSON dalla versione attuale e conservarlo in iCloud Drive / RegistroMio. Non cancellare la vecchia icona o i dati del browser finché non hai verificato la nuova versione e il backup.
-Dopo la pubblicazione apri Safari e visita: https://luigilaposta.github.io/registro-mio/?v=1.9
-Controlla che l'intestazione mostri v.1.9. Se usi l'icona della schermata Home, chiudila completamente e riaprila dopo aver verificato la versione nel browser. Il servizio offline usa una cache dedicata per questa revisione 1.9 con testo regolabile.
+Dopo la pubblicazione apri Safari e visita: https://luigilaposta.github.io/registro-mio/?v=1.10
+Controlla che l'intestazione mostri v.1.10. Se usi l'icona della schermata Home, chiudila completamente e riaprila dopo aver verificato la versione nel browser. Il servizio offline usa una cache dedicata per questa revisione 1.10 con testo regolabile.
 
 3. ORARIO DI LAVORO E STORICO
 L'installazione nuova parte con 7 h 12 min dal lunedì al venerdì e sabato/domenica a riposo (0 ore). Questo è un valore iniziale modificabile, non un'indicazione del tuo contratto.
@@ -70,3 +70,8 @@ I dati personali sono salvati localmente sul dispositivo. Non caricare backup o 
 
 10. TEMA AUTOMATICO
 L’aspetto di Registro Mio segue l’impostazione Aspetto dell’iPhone o del browser: Chiaro o Scuro. Per provarlo su iPhone apri Impostazioni > Schermo e luminosità e scegli Scuro; Registro Mio cambia aspetto automaticamente. Se usi l’icona Home, chiudila completamente e riaprila dopo la pubblicazione dell’aggiornamento.
+
+11. CORREZIONI VERSIONE 1.10
+- Durante una timbratura aperta, il contatore verde e le ore per modalità mostrano un'anteprima aggiornata periodicamente. Il saldo e i riepiloghi definitivi restano consolidati alla timbratura di uscita.
+- Da Oggi, Permesso, Ferie e Orario manuale aprono una maschera direttamente sulla stessa schermata; al salvataggio si torna a Oggi.
+- Il calendario mostra FERIE anche per le richieste future, che prima non comparivano perché i riepiloghi non conteggiano giorni futuri.
