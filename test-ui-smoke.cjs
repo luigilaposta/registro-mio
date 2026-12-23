@@ -74,6 +74,9 @@ for(const image of ['help-oggi.svg','help-registro.svg','help-dettaglio.svg','he
 if(nodes.title.textContent!=='Help')throw Error('La sezione Help non aggiorna il titolo');
 const indexHTML=fs.readFileSync('./index.html','utf8');
 if(!indexHTML.includes('data-tab="help"'))throw Error('Manca il pulsante Help nella navigazione');
-if(!indexHTML.includes('id="mainNav"'))throw Error('Manca l’identificativo della barra di navigazione a cinque voci');
-if(!css.includes('#mainNav{')||!css.includes('grid-template-columns:repeat(5,minmax(0,1fr))'))throw Error('La barra di navigazione non forza cinque colonne sulla stessa riga');
-console.log('PASS: Help integrato nella navigazione, guida completa e cinque illustrazioni di schermata presenti.');
+if(!indexHTML.includes('id="mainNav"'))throw Error('Manca l’identificativo della barra di navigazione');
+if(!indexHTML.includes('class="header-settings"')||!indexHTML.includes('data-tab="settings"'))throw Error('Manca il pulsante Impostazioni nell’intestazione');
+if((indexHTML.match(/<button data-tab=/g)||[]).length!==4)throw Error('La barra inferiore non contiene esattamente quattro voci');
+if(!css.includes('grid-template-columns:repeat(4,minmax(0,1fr))'))throw Error('La barra inferiore non usa quattro colonne');
+if(css.includes('font-size:clamp(6px,2vw,8px)'))throw Error('È rimasta la riduzione forzata del testo');
+console.log('PASS: Help integrato, Impostazioni in alto e barra inferiore a quattro voci con dimensioni testo originali.');

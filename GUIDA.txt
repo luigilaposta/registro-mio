@@ -1,6 +1,6 @@
-REGISTRO MIO WEB 1.16 — GUIDA PER WINDOWS, IPHONE E APPLE WATCH
+REGISTRO MIO WEB 1.17 — GUIDA PER WINDOWS, IPHONE E APPLE WATCH
 
-VERSIONE 1.16 — GUIDA HELP INTEGRATA
+VERSIONE 1.17 — GUIDA HELP INTEGRATA
 
 NOVITÀ LEGGIBILITÀ
 - La dimensione iniziale del testo è impostata al 110%.
@@ -120,5 +120,5 @@ MODIFICA VERSIONE 1.14
 Nel Dettaglio giornaliero è stato rimosso il comando “+ Aggiungi”. L’inserimento resta disponibile dalla schermata Oggi; nel dettaglio restano disponibili modifica ed eliminazione delle registrazioni esistenti.
 
 
-VERSIONE 1.16 - GUIDA HELP
+VERSIONE 1.17 - GUIDA HELP
 La navigazione include la sezione Help con una guida integrata per tutte le pagine, i pulsanti, le timbrature, gli inserimenti manuali, le assenze, le modifiche, le cancellazioni, i riepiloghi, le impostazioni e i backup. Le cinque immagini help-*.svg sono illustrazioni dell'interfaccia con dati di esempio.
