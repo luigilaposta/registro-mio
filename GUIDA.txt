@@ -1,7 +1,7 @@
-REGISTRO MIO WEB 1.8 — GUIDA PER WINDOWS, IPHONE E APPLE WATCH
+REGISTRO MIO WEB 1.9 — GUIDA PER WINDOWS, IPHONE E APPLE WATCH
 
-VERSIONE 1.8 — REVISIONE GENERALE
-Questa versione rinnova le schermate Oggi, Registro, Riepiloghi e Impostazioni; introduce festività nazionali automatiche, festività locali configurabili, conteggi separati per lavoro nei riposi e nei festivi, storico degli orari e protezione aggiuntiva durante il ripristino dei backup.
+VERSIONE 1.9 — TEMA AUTOMATICO
+Questa versione aggiunge il tema automatico chiaro/scuro in base all’aspetto scelto sul dispositivo. Mantiene le schermate Oggi, Registro, Riepiloghi e Impostazioni; introduce festività nazionali automatiche, festività locali configurabili, conteggi separati per lavoro nei riposi e nei festivi, storico degli orari e protezione aggiuntiva durante il ripristino dei backup.
 
 1. PUBBLICAZIONE GRATUITA
 Dal PC estrai lo ZIP. Nel repository GitHub luigilaposta/registro-mio sostituisci i file della radice con quelli inclusi nello ZIP. Non caricare lo ZIP: carica i file estratti. Non caricare dati personali o backup JSON su GitHub.
@@ -10,10 +10,10 @@ Per GitHub Pages: Settings > Pages > Deploy from a branch > main / (root). Atten
 Sito: https://luigilaposta.github.io/registro-mio/
 
 2. AGGIORNAMENTO E DATI LOCALI
-La versione 1.8 mantiene la stessa chiave di archivio locale usata dalla 1.7 e migra automaticamente il formato precedente al primo salvataggio. Orari e registrazioni già presenti restano nell'archivio locale.
+La versione 1.9 mantiene la stessa chiave di archivio locale usata dalla 1.7 e migra automaticamente il formato precedente al primo salvataggio. Orari e registrazioni già presenti restano nell'archivio locale.
 Prima di aggiornare, è comunque consigliato esportare un backup JSON dalla versione attuale e conservarlo in iCloud Drive / RegistroMio. Non cancellare la vecchia icona o i dati del browser finché non hai verificato la nuova versione e il backup.
-Dopo la pubblicazione apri Safari e visita: https://luigilaposta.github.io/registro-mio/?v=1.8
-Controlla che l'intestazione mostri v.1.8. Se usi l'icona della schermata Home, chiudila completamente e riaprila dopo aver verificato la versione nel browser. Il servizio offline usa una cache separata per la 1.8.
+Dopo la pubblicazione apri Safari e visita: https://luigilaposta.github.io/registro-mio/?v=1.9
+Controlla che l'intestazione mostri v.1.9. Se usi l'icona della schermata Home, chiudila completamente e riaprila dopo aver verificato la versione nel browser. Il servizio offline usa una cache separata per la 1.9.
 
 3. ORARIO DI LAVORO E STORICO
 L'installazione nuova parte con 7 h 12 min dal lunedì al venerdì e sabato/domenica a riposo (0 ore). Questo è un valore iniziale modificabile, non un'indicazione del tuo contratto.
@@ -61,3 +61,6 @@ Per verificare anche il rendering delle quattro schermate, esegui: node test-ui-
 
 9. NOTE IMPORTANTI
 I dati personali sono salvati localmente sul dispositivo. Non caricare backup o timbrature su GitHub. Prima di cancellare l'icona, i dati del browser o il sito, verifica sempre di avere un backup aggiornato e importabile.
+
+10. TEMA AUTOMATICO
+L’aspetto di Registro Mio segue l’impostazione Aspetto dell’iPhone o del browser: Chiaro o Scuro. Per provarlo su iPhone apri Impostazioni > Schermo e luminosità e scegli Scuro; Registro Mio cambia aspetto automaticamente. Se usi l’icona Home, chiudila completamente e riaprila dopo la pubblicazione dell’aggiornamento.

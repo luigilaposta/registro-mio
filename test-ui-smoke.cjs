@@ -13,3 +13,9 @@ click({day:'2026-12-26'});assertIncludes(nodes.view.innerHTML,'Santo Stefano');a
 click({tab:'stats'});assertIncludes(nodes.view.innerHTML,'Distribuzione del lavoro');assertIncludes(nodes.view.innerHTML,'Andamento');
 click({tab:'settings'});assertIncludes(nodes.view.innerHTML,'Storico degli orari');assertIncludes(nodes.view.innerHTML,'Festività locali e patrono');assertIncludes(nodes.view.innerHTML,'Esporta backup completo');
 console.log('PASS: schermate Oggi, Registro, dettaglio, Riepiloghi e Impostazioni renderizzate; Registro senza vista Settimana; 26 dicembre mostra FESTIVO e RIPOSO.');
+
+const css=fs.readFileSync('./style.css','utf8'),html=fs.readFileSync('./index.html','utf8');
+if(!css.includes('@media (prefers-color-scheme: dark)'))throw Error('Manca il tema scuro automatico');
+if(!css.includes('color-scheme:dark'))throw Error('Manca color-scheme dark');
+if(!html.includes('media="(prefers-color-scheme: dark)"'))throw Error('Manca il colore barra browser per il tema scuro');
+console.log('PASS: tema automatico chiaro/scuro configurato tramite preferenze del dispositivo.');
