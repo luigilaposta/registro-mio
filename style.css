@@ -17,3 +17,7 @@
 
 /* Manual registration: independent date and time controls. */
 .datetime-pair>div{min-width:0}.datetime-pair label{display:block;margin:8px 0 5px}
+
+/* Azioni esplicite per modificare o rimuovere assenze e registrazioni manuali. */
+.record-actions{display:flex;align-items:center;gap:6px;flex-shrink:0}
+.entry-delete{color:var(--c-b24c42);border-color:var(--c-b24c42)}
