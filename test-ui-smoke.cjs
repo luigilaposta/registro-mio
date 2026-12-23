@@ -1,6 +1,6 @@
 const fs=require('node:fs'),vm=require('node:vm'),E=require('./engine.js');
 let viewHTML='',viewRenderCount=0,intervalCallback=null;const viewNode={};Object.defineProperty(viewNode,'innerHTML',{get(){return viewHTML},set(v){viewHTML=v;viewRenderCount++}});const nodes={title:{textContent:''},view:viewNode,notice:{textContent:'',hidden:true,classList:{toggle(){}}},textScale:{value:'1.1',onchange:null}};
-const nav=()=>['today','log','stats','settings'].map(tab=>({dataset:{tab},classList:{toggle(){}}}));
+const nav=()=>['today','log','stats','settings','help'].map(tab=>({dataset:{tab},classList:{toggle(){}}}));
 const listeners={};
 const document={hidden:false,documentElement:{style:{setProperty(name,value){this[name]=value}}},querySelector(sel){if(sel==='#title')return nodes.title;if(sel==='#view')return nodes.view;if(sel==='#notice')return nodes.notice;if(sel==='#textScale')return nodes.textScale;return null},querySelectorAll(sel){return sel==='nav button'?nav():[]},addEventListener(type,fn){listeners[type]=fn}};
 class MockFormData{constructor(form){this.values=form.fields||{}}get(name){return this.values[name]??null}}
@@ -60,3 +60,18 @@ console.log('PASS: tema automatico chiaro/scuro configurato tramite preferenze d
 if(document.documentElement.style['--text-scale']!=='1.1')throw Error('La dimensione iniziale del testo non è 110%');
 nodes.textScale.value='1.2';nodes.textScale.onchange({target:nodes.textScale});if(document.documentElement.style['--text-scale']!=='1.2'||stored['registro-mio-text-scale']!=='1.2')throw Error('La scelta della dimensione testo non viene applicata e salvata');
 console.log('PASS: dimensione iniziale 110%; selettore 100/110/120% applica e salva la scelta.');
+
+click({tab:'help'});
+assertIncludes(nodes.view.innerHTML,'GUIDA ALL’USO');
+assertIncludes(nodes.view.innerHTML,'Oggi e timbrature');
+assertIncludes(nodes.view.innerHTML,'Registro e dettaglio');
+assertIncludes(nodes.view.innerHTML,'Inserimento manuale');
+assertIncludes(nodes.view.innerHTML,'Permessi, ferie e malattia');
+assertIncludes(nodes.view.innerHTML,'Modifiche e cancellazioni');
+assertIncludes(nodes.view.innerHTML,'Riepiloghi e calcoli');
+assertIncludes(nodes.view.innerHTML,'Backup, importazione ed esportazione');
+for(const image of ['help-oggi.svg','help-registro.svg','help-dettaglio.svg','help-riepiloghi.svg','help-impostazioni.svg'])assertIncludes(nodes.view.innerHTML,image);
+if(nodes.title.textContent!=='Help')throw Error('La sezione Help non aggiorna il titolo');
+const indexHTML=fs.readFileSync('./index.html','utf8');
+if(!indexHTML.includes('data-tab="help"'))throw Error('Manca il pulsante Help nella navigazione');
+console.log('PASS: Help integrato nella navigazione, guida completa e cinque illustrazioni di schermata presenti.');

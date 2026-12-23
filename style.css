@@ -21,3 +21,28 @@
 /* Azioni esplicite per modificare o rimuovere assenze e registrazioni manuali. */
 .record-actions{display:flex;align-items:center;gap:6px;flex-shrink:0}
 .entry-delete{color:var(--c-b24c42);border-color:var(--c-b24c42)}
+
+/* Versione 1.15: guida Help integrata */
+nav{grid-template-columns:repeat(5,minmax(0,1fr));gap:2px}
+nav button{font-size:calc(8px * var(--text-scale,1));padding:2px 0}
+nav button span{font-size:calc(17px * var(--text-scale,1))}
+.help-welcome{border-color:var(--accent);background:var(--c-e8f2ef)}
+.help-welcome strong{display:block;font-size:calc(17px * var(--text-scale,1));margin-bottom:8px}
+.help-welcome p{margin:7px 0;line-height:1.55}
+.help-index h3{margin-top:0}
+.help-toc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.help-toc a{display:block;padding:10px 11px;border-radius:10px;background:var(--c-f6f9f8);border:1px solid var(--line);color:var(--accent-dark);font-size:calc(12px * var(--text-scale,1));font-weight:700;text-decoration:none}
+.help-topic{scroll-margin-top:16px}
+.help-topic h3{margin:0 0 12px;font-size:calc(19px * var(--text-scale,1))}
+.help-topic h4{margin:18px 0 7px;font-size:calc(15px * var(--text-scale,1));color:var(--accent-dark)}
+.help-topic p,.help-topic li{font-size:calc(13px * var(--text-scale,1));line-height:1.58}
+.help-topic ul,.help-topic ol{padding-left:22px}
+.help-topic li{margin:6px 0}
+.help-figure{margin:14px 0 18px}
+.help-figure img{display:block;width:100%;height:auto;max-height:620px;object-fit:contain;border-radius:16px;border:1px solid var(--line);background:#101a19}
+.help-figure figcaption{font-size:calc(10px * var(--text-scale,1));color:var(--muted);margin:7px 3px 0}
+.help-callout{margin:14px 0;padding:13px 14px;border:1px solid var(--accent);border-radius:13px;background:var(--c-e8f2ef)}
+.help-callout strong{display:block;margin-bottom:5px;color:var(--accent-dark)}
+.help-callout p{margin:0}
+.help-topic .code-line{display:block;white-space:normal;overflow-wrap:anywhere;padding:12px;border-radius:10px;background:var(--c-f6f9f8);font-size:calc(11px * var(--text-scale,1))}
+@media(max-width:360px){.help-toc{grid-template-columns:1fr}nav button{font-size:7px}}
