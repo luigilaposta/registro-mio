@@ -46,3 +46,26 @@ nav button span{font-size:calc(17px * var(--text-scale,1))}
 .help-callout p{margin:0}
 .help-topic .code-line{display:block;white-space:normal;overflow-wrap:anywhere;padding:12px;border-radius:10px;background:var(--c-f6f9f8);font-size:calc(11px * var(--text-scale,1))}
 @media(max-width:360px){.help-toc{grid-template-columns:1fr}nav button{font-size:7px}}
+
+/* Versione 1.16: navigazione principale a cinque voci sempre su una sola riga. */
+#mainNav{
+  display:grid !important;
+  grid-template-columns:repeat(5,minmax(0,1fr)) !important;
+  flex-wrap:nowrap;
+  width:100%;
+  box-sizing:border-box;
+  gap:2px;
+}
+#mainNav button{
+  display:flex;
+  min-width:0;
+  width:100%;
+  padding:2px 0;
+  gap:3px;
+  white-space:nowrap;
+  overflow:hidden;
+  font-size:clamp(6px,2vw,8px);
+  line-height:1.05;
+  letter-spacing:-.02em;
+}
+#mainNav button span{font-size:clamp(14px,4.2vw,17px)}

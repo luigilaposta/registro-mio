@@ -74,4 +74,6 @@ for(const image of ['help-oggi.svg','help-registro.svg','help-dettaglio.svg','he
 if(nodes.title.textContent!=='Help')throw Error('La sezione Help non aggiorna il titolo');
 const indexHTML=fs.readFileSync('./index.html','utf8');
 if(!indexHTML.includes('data-tab="help"'))throw Error('Manca il pulsante Help nella navigazione');
+if(!indexHTML.includes('id="mainNav"'))throw Error('Manca l’identificativo della barra di navigazione a cinque voci');
+if(!css.includes('#mainNav{')||!css.includes('grid-template-columns:repeat(5,minmax(0,1fr))'))throw Error('La barra di navigazione non forza cinque colonne sulla stessa riga');
 console.log('PASS: Help integrato nella navigazione, guida completa e cinque illustrazioni di schermata presenti.');
