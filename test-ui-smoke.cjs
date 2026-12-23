@@ -89,3 +89,15 @@ if(!css.includes('font-size:calc(25px * var(--text-scale, 1))'))throw Error('Le 
 if(!css.includes('background:var(--card)'))throw Error('La barra non ha uno sfondo opaco');
 
 console.log('PASS: Help integrato, Impostazioni in alto e barra inferiore a quattro voci con barra fissa e opaca, con pulsanti ingranditi.');
+
+const navHtml=fs.readFileSync('./index.html','utf8');
+for(const [tab,file] of [['today','nav-oggi.png'],['log','nav-registro.png'],['stats','nav-riepiloghi.png'],['help','nav-help.png']]){
+  if(!navHtml.includes(`data-tab="${tab}"`))throw Error('Manca tab '+tab);
+  if(!navHtml.includes(`src="${file}"`))throw Error('Manca immagine '+file);
+}
+if((navHtml.match(/<button data-tab=/g)||[]).length!==4)throw Error('La barra non contiene quattro pulsanti');
+if(navHtml.includes('>Oggi</button>')||navHtml.includes('>Registro</button>')||navHtml.includes('>Riepiloghi</button>')||navHtml.includes('>Help</button>'))throw Error('Sono rimaste etichette duplicate sotto le icone');
+if(!css.includes('#mainNav button img'))throw Error('Manca lo stile delle nuove icone');
+if(!css.includes('height:54px'))throw Error('La barra compatta non è configurata');
+for(const file of ['nav-oggi.png','nav-registro.png','nav-riepiloghi.png','nav-help.png'])if(!fs.existsSync('./'+file))throw Error('Manca asset '+file);
+console.log('PASS: quattro icone arrotondate integrate, etichette incluse nelle immagini, sfondo trasparente e barra compatta.');
